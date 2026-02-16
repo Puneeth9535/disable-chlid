@@ -1,0 +1,435 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game_id|replace('-', ' ')|title }} - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="game-interface">
+    <div class="game-header">
+        <a href="{{ url_for('lessons.games') }}" class="btn btn-outline btn-sm">
+            <i class="las la-arrow-left"></i> Back to Games
+        </a>
+        <div class="game-info">
+            <h2>Playing as {{ child.name }}</h2>
+            <div class="game-stars">
+                <img src="https://img.icons8.com/fluency/24/star.png" alt="">
+                <span id="gameStars">0</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-container" id="gameContainer">
+        <!-- Game content will be loaded based on game_id -->
+        {% if game_id == 'emotion-match' %}
+            <div class="emotion-match-game">
+                <h3>Match the Emotion!</h3>
+                <p>Click on the face that shows the emotion below:</p>
+                
+                <div class="target-emotion" id="targetEmotion">
+                    <span class="emotion-word">Happy</span>
+                </div>
+                
+                <div class="emotion-grid" id="emotionGrid">
+                    <button class="emotion-option" data-emotion="happy">😊</button>
+                    <button class="emotion-option" data-emotion="sad">😢</button>
+                    <button class="emotion-option" data-emotion="angry">😠</button>
+                    <button class="emotion-option" data-emotion="scared">😨</button>
+                    <button class="emotion-option" data-emotion="surprised">😲</button>
+                    <button class="emotion-option" data-emotion="confused">😕</button>
+                </div>
+                
+                <div class="game-feedback" id="gameFeedback"></div>
+                
+                <div class="game-progress">
+                    <span>Round: <strong id="currentRound">1</strong> / 10</span>
+                </div>
+            </div>
+        
+        {% elif game_id == 'calm-breathing' %}
+            <div class="breathing-game">
+                <h3>Calm Breathing Exercise</h3>
+                <p>Follow the circle to breathe</p>
+                
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breath-text" id="breathText">Get Ready</div>
+                </div>
+                
+                <button class="btn btn-primary btn-lg" id="startBreathing" onclick="startBreathingExercise()">
+                    <i class="las la-play"></i> Start Breathing
+                </button>
+                
+                <div class="breathing-stats">
+                    <span>Breaths completed: <strong id="breathCount">0</strong></span>
+                </div>
+            </div>
+        
+        {% else %}
+            <div class="game-placeholder">
+                <img src="https://img.icons8.com/fluency/128/controller.png" alt="">
+                <h3>Coming Soon!</h3>
+                <p>This game is under development.</p>
+                <a href="{{ url_for('lessons.games') }}" class="btn btn-primary">
+                    <i class="las la-arrow-left"></i> Back to Games
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.game-interface {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    padding: var(--space-xl);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto var(--space-xl);
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.game-info h2 {
+    font-size: 1.1rem;
+    color: var(--gray-700);
+}
+
+.game-stars {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-3xl);
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+}
+
+/* Emotion Match Game */
+.emotion-match-game h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--gray-900);
+    margin-bottom: var(--space-sm);
+}
+
+.target-emotion {
+    margin: var(--space-xl) 0;
+}
+
+.emotion-word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: capitalize;
+}
+
+.emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    max-width: 400px;
+    margin: 0 auto var(--space-xl);
+}
+
+.emotion-option {
+    font-size: 4rem;
+    padding: var(--space-lg);
+    background: var(--gray-50);
+    border: 3px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.emotion-option:hover {
+    transform: scale(1.1);
+    border-color: var(--primary);
+}
+
+.emotion-option.correct {
+    background: #d4edda;
+    border-color: var(--success);
+    animation: pulse 0.5s ease;
+}
+
+.emotion-option.incorrect {
+    background: #f8d7da;
+    border-color: var(--error);
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.game-feedback {
+    font-size: 1.5rem;
+    font-weight: 700;
+    min-height: 50px;
+}
+
+.game-progress {
+    color: var(--gray-500);
+}
+
+/* Breathing Game */
+.breathing-game h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--gray-900);
+    margin-bottom: var(--space-sm);
+}
+
+.breathing-circle {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-2xl) auto;
+    transition: transform 4s ease-in-out;
+}
+
+.breathing-circle.inhale {
+    transform: scale(1.3);
+}
+
+.breathing-circle.exhale {
+    transform: scale(1);
+}
+
+.breath-text {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.breathing-stats {
+    margin-top: var(--space-xl);
+    color: var(--gray-600);
+}
+
+/* Placeholder */
+.game-placeholder {
+    padding: var(--space-3xl);
+}
+
+.game-placeholder img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: var(--space-lg);
+    opacity: 0.5;
+}
+
+.game-placeholder h3 {
+    font-size: 1.5rem;
+    color: var(--gray-700);
+    margin-bottom: var(--space-sm);
+}
+
+.game-placeholder p {
+    color: var(--gray-500);
+    margin-bottom: var(--space-lg);
+}
+</style>
+
+<script>
+// Emotion Match Game
+const emotions = ['happy', 'sad', 'angry', 'scared', 'surprised', 'confused'];
+const emotionEmojis = {
+    happy: '😊',
+    sad: '😢',
+    angry: '😠',
+    scared: '😨',
+    surprised: '😲',
+    confused: '😕'
+};
+
+let currentEmotion = '';
+let currentRound = 1;
+let totalStars = 0;
+const maxRounds = 10;
+
+function initEmotionGame() {
+    if (!document.querySelector('.emotion-match-game')) return;
+    
+    document.querySelectorAll('.emotion-option').forEach(btn => {
+        btn.addEventListener('click', handleEmotionClick);
+    });
+    
+    nextRound();
+}
+
+function nextRound() {
+    if (currentRound > maxRounds) {
+        showGameComplete();
+        return;
+    }
+    
+    // Pick random emotion
+    currentEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+    document.getElementById('targetEmotion').querySelector('.emotion-word').textContent = currentEmotion;
+    document.getElementById('currentRound').textContent = currentRound;
+    document.getElementById('gameFeedback').textContent = '';
+    
+    // Reset button states
+    document.querySelectorAll('.emotion-option').forEach(btn => {
+        btn.classList.remove('correct', 'incorrect');
+        btn.disabled = false;
+    });
+}
+
+function handleEmotionClick(e) {
+    const selectedEmotion = e.target.dataset.emotion;
+    const feedback = document.getElementById('gameFeedback');
+    
+    document.querySelectorAll('.emotion-option').forEach(btn => btn.disabled = true);
+    
+    if (selectedEmotion === currentEmotion) {
+        e.target.classList.add('correct');
+        feedback.innerHTML = '🎉 Correct! Great job!';
+        feedback.style.color = 'var(--success)';
+        totalStars += 1;
+        document.getElementById('gameStars').textContent = totalStars;
+        
+        if (window.SpeechEngine) {
+            window.SpeechEngine.speak('Great job! That\'s correct!');
+        }
+    } else {
+        e.target.classList.add('incorrect');
+        document.querySelector(`[data-emotion="${currentEmotion}"]`).classList.add('correct');
+        feedback.innerHTML = `Not quite! The answer was ${currentEmotion} ${emotionEmojis[currentEmotion]}`;
+        feedback.style.color = 'var(--error)';
+        
+        if (window.SpeechEngine) {
+            window.SpeechEngine.speak(`Not quite! The answer was ${currentEmotion}`);
+        }
+    }
+    
+    currentRound++;
+    setTimeout(nextRound, 2000);
+}
+
+function showGameComplete() {
+    const container = document.querySelector('.emotion-match-game');
+    container.innerHTML = `
+        <div class="game-complete">
+            <img src="https://img.icons8.com/fluency/128/trophy.png" alt="Trophy">
+            <h3>Amazing Job! 🎉</h3>
+            <p>You earned ${totalStars} stars!</p>
+            <div class="game-actions">
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="las la-redo"></i> Play Again
+                </button>
+                <a href="{{ url_for('lessons.games') }}" class="btn btn-outline">
+                    <i class="las la-gamepad"></i> More Games
+                </a>
+            </div>
+        </div>
+    `;
+    
+    if (window.SpeechEngine) {
+        window.SpeechEngine.speak(`Amazing job! You earned ${totalStars} stars!`);
+    }
+}
+
+// Breathing Game
+let breathCount = 0;
+let breathingInterval = null;
+
+function startBreathingExercise() {
+    const circle = document.getElementById('breathingCircle');
+    const text = document.getElementById('breathText');
+    const btn = document.getElementById('startBreathing');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<i class="las la-spinner la-spin"></i> Breathing...';
+    
+    let phase = 'inhale';
+    
+    function breathe() {
+        if (phase === 'inhale') {
+            circle.classList.add('inhale');
+            circle.classList.remove('exhale');
+            text.textContent = 'Breathe In...';
+            if (window.SpeechEngine) window.SpeechEngine.speak('Breathe in');
+            phase = 'hold1';
+            setTimeout(breathe, 4000);
+        } else if (phase === 'hold1') {
+            text.textContent = 'Hold...';
+            if (window.SpeechEngine) window.SpeechEngine.speak('Hold');
+            phase = 'exhale';
+            setTimeout(breathe, 4000);
+        } else if (phase === 'exhale') {
+            circle.classList.remove('inhale');
+            circle.classList.add('exhale');
+            text.textContent = 'Breathe Out...';
+            if (window.SpeechEngine) window.SpeechEngine.speak('Breathe out');
+            phase = 'hold2';
+            setTimeout(breathe, 4000);
+        } else if (phase === 'hold2') {
+            text.textContent = 'Hold...';
+            if (window.SpeechEngine) window.SpeechEngine.speak('Hold');
+            breathCount++;
+            document.getElementById('breathCount').textContent = breathCount;
+            
+            if (breathCount >= 5) {
+                completeBreathing();
+            } else {
+                phase = 'inhale';
+                setTimeout(breathe, 4000);
+            }
+        }
+    }
+    
+    breathe();
+}
+
+function completeBreathing() {
+    const container = document.querySelector('.breathing-game');
+    container.innerHTML = `
+        <div class="game-complete">
+            <img src="https://img.icons8.com/fluency/128/spa-flower.png" alt="Calm">
+            <h3>Wonderful! 🧘</h3>
+            <p>You completed 5 calm breaths! You earned 5 stars!</p>
+            <div class="game-actions">
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="las la-redo"></i> Breathe Again
+                </button>
+                <a href="{{ url_for('lessons.games') }}" class="btn btn-outline">
+                    <i class="las la-gamepad"></i> More Games
+                </a>
+            </div>
+        </div>
+    `;
+    
+    if (window.SpeechEngine) {
+        window.SpeechEngine.speak('Wonderful! You completed the breathing exercise! You earned 5 stars!');
+    }
+}
+
+// Initialize games
+document.addEventListener('DOMContentLoaded', function() {
+    initEmotionGame();
+});
+</script>
+{% endblock %}

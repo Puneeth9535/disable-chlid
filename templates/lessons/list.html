@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Lessons - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="lessons-page">
+    <div class="lessons-header">
+        <div class="container">
+            <h1><i class="las la-book-open"></i> Life Skills Lessons</h1>
+            <p>Explore our comprehensive library of skill-building lessons</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Child Selector -->
+        {% if children %}
+            <div class="child-selector">
+                <label><i class="las la-child"></i> Learning as:</label>
+                <select id="childSelect">
+                    {% for child in children %}
+                        <option value="{{ child.id }}">{{ child.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        
+        <!-- Categories -->
+        {% for category, data in lessons_by_category.items() %}
+            <section class="lessons-section" id="{{ category }}">
+                <div class="category-header" style="border-left-color: {{ data.info.color }};">
+                    <img src="{{ data.info.icon }}" alt="{{ data.info.name }}">
+                    <div>
+                        <h2>{{ data.info.name }}</h2>
+                        <p>{{ data.lessons|length }} lessons available</p>
+                    </div>
+                </div>
+                
+                <div class="lessons-grid">
+                    {% for lesson in data.lessons %}
+                        <div class="lesson-card">
+                            <div class="lesson-icon" style="background: {{ data.info.color }}20;">
+                                <img src="{{ lesson.icon }}" alt="{{ lesson.title }}">
+                            </div>
+                            <div class="lesson-content">
+                                <h3>{{ lesson.title }}</h3>
+                                <p>{{ lesson.description }}</p>
+                                <div class="lesson-meta">
+                                    <span class="meta-item">
+                                        <i class="las la-clock"></i>
+                                        {{ lesson.estimated_time }} min
+                                    </span>
+                                    <span class="meta-item">
+                                        <i class="las la-layer-group"></i>
+                                        {{ lesson.steps|length }} steps
+                                    </span>
+                                    <span class="meta-item">
+                                        <i class="las la-star"></i>
+                                        {{ lesson.rewards.stars }} stars
+                                    </span>
+                                </div>
+                                <div class="difficulty-indicator">
+                                    {% for i in range(5) %}
+                                        <span class="difficulty-dot {% if i < lesson.difficulty %}active{% endif %}"></span>
+                                    {% endfor %}
+                                    <span class="difficulty-text">
+                                        {% if lesson.difficulty == 1 %}Beginner
+                                        {% elif lesson.difficulty == 2 %}Easy
+                                        {% elif lesson.difficulty == 3 %}Medium
+                                        {% elif lesson.difficulty == 4 %}Challenging
+                                        {% else %}Advanced{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="lesson-actions">
+                                {% if children %}
+                                    <a href="{{ url_for('lessons.start_lesson', lesson_id=lesson.id, child_id=children[0].id) }}" 
+                                       class="btn btn-primary lesson-start-btn"
+                                       data-lesson-id="{{ lesson.id }}">
+                                        <i class="las la-play"></i> Start Lesson
+                                    </a>
+                                {% else %}
+                                    <a href="{{ url_for('dashboard.add_child') }}" class="btn btn-outline">
+                                        <i class="las la-plus"></i> Add Child First
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.getElementById('childSelect')?.addEventListener('change', function() {
+    const childId = this.value;
+    document.querySelectorAll('.lesson-start-btn').forEach(btn => {
+        const lessonId = btn.dataset.lessonId;
+        btn.href = `/lessons/${lessonId}/start/${childId}`;
+    });
+});
+</script>
+{% endblock %}

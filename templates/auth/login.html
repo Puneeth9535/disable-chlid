@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Login - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="{{ url_for('index') }}" class="auth-logo">
+                <img src="https://img.icons8.com/fluency/64/heart-with-pulse.png" alt="Logo">
+            </a>
+            <h1>Welcome Back!</h1>
+            <p>Sign in to continue your child's learning journey</p>
+        </div>
+        
+        <form method="POST" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="form-group">
+                <label for="email">
+                    <i class="las la-envelope"></i> Email Address
+                </label>
+                <input type="email" id="email" name="email" 
+                       placeholder="you@example.com" required
+                       value="{{ form.email.data or '' }}">
+                {% if form.email.errors %}
+                    <span class="error">{{ form.email.errors[0] }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class="las la-lock"></i> Password
+                </label>
+                <div class="password-input">
+                    <input type="password" id="password" name="password" 
+                           placeholder="Enter your password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword()">
+                        <i class="las la-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+                {% if form.password.errors %}
+                    <span class="error">{{ form.password.errors[0] }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="form-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember">
+                    <span class="checkmark"></span>
+                    Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+                <i class="las la-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Create one</a></p>
+        </div>
+        
+        <div class="auth-decoration">
+            <img src="https://img.icons8.com/fluency/96/star.png" alt="" class="deco-star deco-1">
+            <img src="https://img.icons8.com/fluency/64/star.png" alt="" class="deco-star deco-2">
+            <img src="https://img.icons8.com/fluency/48/star.png" alt="" class="deco-star deco-3">
+        </div>
+    </div>
+    
+    <div class="auth-image">
+        <div class="auth-image-content">
+            <img src="https://img.icons8.com/fluency/200/children.png" alt="Children Learning">
+            <h2>Empowering Every Child</h2>
+            <p>Building life skills through fun, adaptive learning experiences designed for children with disabilities.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+    
+    if (password.type === 'password') {
+        password.type = 'text';
+        eyeIcon.classList.remove('la-eye');
+        eyeIcon.classList.add('la-eye-slash');
+    } else {
+        password.type = 'password';
+        eyeIcon.classList.remove('la-eye-slash');
+        eyeIcon.classList.add('la-eye');
+    }
+}
+</script>
+{% endblock %}

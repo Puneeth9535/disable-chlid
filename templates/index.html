@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+{% block title %}LifeSkills Buddy - Empowering Children with Disabilities{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <img src="https://img.icons8.com/fluency/24/star.png" alt="Star">
+                    <span>Trusted by 10,000+ Families</span>
+                </div>
+                <h1 class="hero-title">
+                    Helping Every Child
+                    <span class="gradient-text">Learn & Grow</span>
+                </h1>
+                <p class="hero-description">
+                    An AI-powered companion designed specifically for children with disabilities. 
+                    Teaching essential life skills through fun, adaptive, and accessible experiences.
+                </p>
+                <div class="hero-buttons">
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('dashboard.main') }}" class="btn btn-primary btn-lg">
+                            <i class="las la-play"></i> Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                            <i class="las la-rocket"></i> Start Free Trial
+                        </a>
+                        <a href="#features" class="btn btn-outline btn-lg">
+                            <i class="las la-info-circle"></i> Learn More
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Life Skills</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Accessible</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <img src="https://img.icons8.com/fluency/200/children.png" alt="Happy Children">
+                    <div class="floating-badge badge-1">
+                        <img src="https://img.icons8.com/fluency/48/star.png" alt="Star">
+                        <span>+5 Stars!</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <img src="https://img.icons8.com/fluency/48/trophy.png" alt="Trophy">
+                        <span>Level Up!</span>
+                    </div>
+                    <div class="floating-badge badge-3">
+                        <img src="https://img.icons8.com/fluency/48/happy.png" alt="Happy">
+                        <span>Great Job!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section about-section" id="about">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="las la-heart"></i> About Our Mission
+            </span>
+            <h2 class="section-title">Supporting Children with Disabilities</h2>
+            <p class="section-description">
+                Every child deserves the opportunity to learn, grow, and thrive. 
+                Our platform is designed with compassion and expertise to support children with various disabilities.
+            </p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <img src="https://img.icons8.com/fluency/64/autism.png" alt="Autism">
+                </div>
+                <h3>Autism Spectrum</h3>
+                <p>Visual schedules, predictable routines, and social stories designed for children on the autism spectrum. Clear expectations and gentle transitions.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Visual learning aids</li>
+                    <li><i class="las la-check"></i> Social skills training</li>
+                    <li><i class="las la-check"></i> Routine management</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <img src="https://img.icons8.com/fluency/64/lightning-bolt.png" alt="ADHD">
+                </div>
+                <h3>ADHD Support</h3>
+                <p>Short, engaging activities with movement breaks and gamification to maintain focus. Positive reinforcement and flexible pacing.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Short activity segments</li>
+                    <li><i class="las la-check"></i> Movement breaks</li>
+                    <li><i class="las la-check"></i> Reward system</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="https://img.icons8.com/fluency/64/speech-bubble.png" alt="Speech">
+                </div>
+                <h3>Speech Impairments</h3>
+                <p>Alternative communication options, picture-based learning, and patient voice recognition technology that understands varied speech patterns.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Picture communication</li>
+                    <li><i class="las la-check"></i> Touch-based input</li>
+                    <li><i class="las la-check"></i> Adaptive speech recognition</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <img src="https://img.icons8.com/fluency/64/brain.png" alt="Cognitive">
+                </div>
+                <h3>Cognitive Disabilities</h3>
+                <p>Simplified instructions, extra repetition, and concrete examples. Content adapts to each child's pace and learning style.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Simplified language</li>
+                    <li><i class="las la-check"></i> Extra practice</li>
+                    <li><i class="las la-check"></i> Adaptive difficulty</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <img src="https://img.icons8.com/fluency/64/wheelchair.png" alt="Physical">
+                </div>
+                <h3>Physical Mobility</h3>
+                <p>Fully accessible interface with large touch targets, voice control options, and switch access compatibility.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Large touch targets</li>
+                    <li><i class="las la-check"></i> Voice control</li>
+                    <li><i class="las la-check"></i> Switch access</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <img src="https://img.icons8.com/fluency/64/diversity.png" alt="Inclusive">
+                </div>
+                <h3>Inclusive Design</h3>
+                <p>Every feature is designed with accessibility in mind. Multiple modalities ensure every child can participate and succeed.</p>
+                <ul class="feature-list">
+                    <li><i class="las la-check"></i> Multi-modal learning</li>
+                    <li><i class="las la-check"></i> Customizable interface</li>
+                    <li><i class="las la-check"></i> Parent controls</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features-section" id="features">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="las la-magic"></i> Platform Features
+            </span>
+            <h2 class="section-title">Everything Your Child Needs</h2>
+            <p class="section-description">
+                Comprehensive tools designed by therapists and educators to support your child's development.
+            </p>
+        </div>
+        
+        <div class="features-showcase">
+            <div class="feature-main">
+                <div class="feature-main-content">
+                    <div class="feature-tag">AI-Powered Learning</div>
+                    <h3>Adaptive Learning Engine</h3>
+                    <p>Our intelligent system learns your child's strengths, challenges, and preferences to deliver personalized lessons that evolve with their progress.</p>
+                    <div class="feature-highlights">
+                        <div class="highlight-item">
+                            <img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" alt="AI">
+                            <span>Smart Adaptation</span>
+                        </div>
+                        <div class="highlight-item">
+                            <img src="https://img.icons8.com/fluency/48/goal.png" alt="Progress">
+                            <span>Progress Tracking</span>
+                        </div>
+                        <div class="highlight-item">
+                            <img src="https://img.icons8.com/fluency/48/medal.png" alt="Rewards">
+                            <span>Reward System</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-main-image">
+                    <img src="https://img.icons8.com/fluency/300/artificial-intelligence.png" alt="AI Learning">
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/microphone.png" alt="Voice">
+                    </div>
+                    <h4>Voice Interaction</h4>
+                    <p>Natural speech recognition and text-to-speech for hands-free learning.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/book-reading.png" alt="Lessons">
+                    </div>
+                    <h4>Structured Lessons</h4>
+                    <p>Step-by-step guidance for essential life skills with visual aids.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/happy.png" alt="Emotions">
+                    </div>
+                    <h4>Emotion Support</h4>
+                    <p>Recognizes and responds to emotional states with appropriate support.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/controller.png" alt="Games">
+                    </div>
+                    <h4>Educational Games</h4>
+                    <p>Fun, interactive games that reinforce learning through play.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/graph-report.png" alt="Reports">
+                    </div>
+                    <h4>Progress Reports</h4>
+                    <p>Detailed reports for parents and therapists to track development.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/64/lock-2.png" alt="Safety">
+                    </div>
+                    <h4>Child Safety</h4>
+                    <p>Secure, ad-free environment with parental controls.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Life Skills Section -->
+<section class="section skills-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="las la-graduation-cap"></i> Life Skills
+            </span>
+            <h2 class="section-title">Skills for Independence</h2>
+            <p class="section-description">
+                Building confidence through practical skills that empower children in daily life.
+            </p>
+        </div>
+        
+        <div class="skills-carousel">
+            <div class="skill-category">
+                <div class="skill-header" style="background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%);">
+                    <img src="https://img.icons8.com/fluency/80/hand-soap.png" alt="Hygiene">
+                    <h3>Hygiene</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/washing-hands.png" alt="">
+                        <span>Hand Washing</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/toothbrush.png" alt="">
+                        <span>Brushing Teeth</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/bath.png" alt="">
+                        <span>Bathing</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/comb.png" alt="">
+                        <span>Hair Care</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <div class="skill-header" style="background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);">
+                    <img src="https://img.icons8.com/fluency/80/heart-health.png" alt="Self Care">
+                    <h3>Self Care</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/clothes.png" alt="">
+                        <span>Getting Dressed</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/backpack.png" alt="">
+                        <span>Organization</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/tableware.png" alt="">
+                        <span>Eating Skills</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/bed.png" alt="">
+                        <span>Bedtime Routine</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <div class="skill-header" style="background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%);">
+                    <img src="https://img.icons8.com/fluency/80/conference-call.png" alt="Social">
+                    <h3>Social Skills</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/waving-hand.png" alt="">
+                        <span>Greetings</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/synchronize.png" alt="">
+                        <span>Taking Turns</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/handshake.png" alt="">
+                        <span>Making Friends</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/ask-question.png" alt="">
+                        <span>Asking for Help</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <div class="skill-header" style="background: linear-gradient(135deg, #BA68C8 0%, #AB47BC 100%);">
+                    <img src="https://img.icons8.com/fluency/80/meditation.png" alt="Emotions">
+                    <h3>Emotions</h3>
+                </div>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/smiling.png" alt="">
+                        <span>Recognizing Feelings</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/spa-flower.png" alt="">
+                        <span>Calming Down</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/wind.png" alt="">
+                        <span>Deep Breathing</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://img.icons8.com/fluency/32/paint-palette.png" alt="">
+                        <span>Expression</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <div class="cta-content">
+                <h2>Ready to Start Your Child's Journey?</h2>
+                <p>Join thousands of families using LifeSkills Buddy to help their children learn, grow, and gain independence.</p>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <i class="las la-check-circle"></i>
+                        <span>Free 14-day trial</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="las la-check-circle"></i>
+                        <span>No credit card required</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="las la-check-circle"></i>
+                        <span>Cancel anytime</span>
+                    </div>
+                </div>
+                {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-white btn-lg">
+                        <i class="las la-rocket"></i> Get Started Free
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard.main') }}" class="btn btn-white btn-lg">
+                        <i class="las la-arrow-right"></i> Go to Dashboard
+                    </a>
+                {% endif %}
+            </div>
+            <div class="cta-image">
+                <img src="https://img.icons8.com/fluency/200/family.png" alt="Family">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

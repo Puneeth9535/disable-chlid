@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-content">
+        <img src="https://img.icons8.com/fluency/200/question-mark.png" alt="404">
+        <h1>Oops! Page Not Found</h1>
+        <p>The page you're looking for doesn't exist or has been moved.</p>
+        <div class="error-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="las la-home"></i> Go Home
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline">
+                <i class="las la-arrow-left"></i> Go Back
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-2xl);
+}
+
+.error-content img {
+    width: 150px;
+    height: 150px;
+    margin-bottom: var(--space-xl);
+    animation: float 3s ease-in-out infinite;
+}
+
+.error-content h1 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--gray-900);
+    margin-bottom: var(--space-md);
+}
+
+.error-content p {
+    color: var(--gray-600);
+    font-size: 1.1rem;
+    margin-bottom: var(--space-xl);
+}
+
+.error-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="page-header">
+            <a href="{{ url_for('dashboard.main') }}" class="back-link">
+                <i class="las la-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1>Account Settings</h1>
+            <p>Manage your account preferences</p>
+        </div>
+        
+        <form method="POST" class="settings-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="settings-card">
+                <div class="settings-section">
+                    <h3><i class="las la-bell"></i> Notifications</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Push Notifications</h4>
+                            <p>Receive notifications about progress and reminders</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="notifications" 
+                                   {% if current_user.settings.get('notifications', True) %}checked{% endif %}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Sound Effects</h4>
+                            <p>Play sounds for rewards and interactions</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="sound_effects" 
+                                   {% if current_user.settings.get('sound_effects', True) %}checked{% endif %}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3><i class="las la-volume-up"></i> Voice Settings</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Voice Speed</h4>
+                            <p>Adjust the speed of spoken instructions</p>
+                        </div>
+                        <select name="voice_speed" class="setting-select">
+                            <option value="slow" {% if current_user.settings.get('voice_speed') == 'slow' %}selected{% endif %}>Slow</option>
+                            <option value="normal" {% if current_user.settings.get('voice_speed', 'normal') == 'normal' %}selected{% endif %}>Normal</option>
+                            <option value="fast" {% if current_user.settings.get('voice_speed') == 'fast' %}selected{% endif %}>Fast</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3><i class="las la-palette"></i> Appearance</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Theme</h4>
+                            <p>Choose your preferred color theme</p>
+                        </div>
+                        <select name="theme" class="setting-select">
+                            <option value="light" {% if current_user.settings.get('theme', 'light') == 'light' %}selected{% endif %}>Light</option>
+                            <option value="dark" {% if current_user.settings.get('theme') == 'dark' %}selected{% endif %}>Dark</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3><i class="las la-user"></i> Account</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email</h4>
+                            <p>{{ current_user.email }}</p>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" disabled>Change Email</button>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Password</h4>
+                            <p>Change your account password</p>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" disabled>Change Password</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions" style="margin-top: var(--space-xl);">
+                <button type="submit" class="btn btn-primary">
+                    <i class="las la-save"></i> Save Settings
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.settings-form {
+    max-width: 800px;
+}
+
+.setting-select {
+    padding: var(--space-sm) var(--space-md);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    min-width: 120px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}{{ child.name }}'s Progress Report - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard progress-report">
+    <div class="report-header">
+        <div class="container">
+            <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="back-link" style="color: rgba(255,255,255,0.8);">
+                <i class="las la-arrow-left"></i> Back to Profile
+            </a>
+            <div class="report-title">
+                <img src="https://img.icons8.com/fluency/96/baby.png" alt="{{ child.name }}">
+                <div>
+                    <h1>{{ child.name }}'s Progress Report</h1>
+                    <p>Detailed learning analytics and achievements</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Overview Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                    <img src="https://img.icons8.com/fluency/48/star.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ child.total_stars }}</span>
+                    <span class="stat-label">Total Stars</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <img src="https://img.icons8.com/fluency/48/medal.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ child.badges|length }}</span>
+                    <span class="stat-label">Badges Earned</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <img src="https://img.icons8.com/fluency/48/level-up.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ child.level }}</span>
+                    <span class="stat-label">Current Level</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <img src="https://img.icons8.com/fluency/48/fire-element.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ child.current_streak }}</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="report-grid">
+            <!-- Category Progress -->
+            <div class="report-card">
+                <h3><i class="las la-chart-pie"></i> Progress by Category</h3>
+                <div class="category-progress-list">
+                    {% for category, data in category_progress.items() %}
+                        {% set percentage = (data.completed / data.total * 100) if data.total > 0 else 0 %}
+                        <div class="category-progress-item">
+                            <div class="category-progress-icon" style="background: {% if category == 'hygiene' %}#4FC3F720{% elif category == 'self_care' %}#81C78420{% elif category == 'social_skills' %}#FFB74D20{% else %}#BA68C820{% endif %};">
+                                <img src="{% if category == 'hygiene' %}https://img.icons8.com/fluency/48/hand-soap.png{% elif category == 'self_care' %}https://img.icons8.com/fluency/48/heart-health.png{% elif category == 'social_skills' %}https://img.icons8.com/fluency/48/conference-call.png{% else %}https://img.icons8.com/fluency/48/meditation.png{% endif %}" alt="">
+                            </div>
+                            <div class="category-progress-info">
+                                <h5>{{ category|replace('_', ' ')|title }}</h5>
+                                <div class="category-progress-bar">
+                                    <div class="category-progress-fill" style="width: {{ percentage }}%; background: {% if category == 'hygiene' %}#4FC3F7{% elif category == 'self_care' %}#81C784{% elif category == 'social_skills' %}#FFB74D{% else %}#BA68C8{% endif %};"></div>
+                                </div>
+                            </div>
+                            <span class="category-progress-percent">{{ percentage|int }}%</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Badges Collection -->
+            <div class="report-card">
+                <h3><i class="las la-trophy"></i> Badges Collection</h3>
+                {% if child.badges %}
+                    <div class="badges-grid">
+                        {% for badge in child.badges %}
+                            <div class="badge-card earned">
+                                <div class="badge-icon">
+                                    <img src="https://img.icons8.com/fluency/64/medal.png" alt="">
+                                </div>
+                                <span>{{ badge|replace('_', ' ')|title }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state small">
+                        <img src="https://img.icons8.com/fluency/64/medal.png" alt="">
+                        <p>Complete more lessons to earn badges!</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Completed Lessons -->
+            <div class="report-card">
+                <h3><i class="las la-check-double"></i> Completed Lessons</h3>
+                <div class="completed-lessons-list">
+                    {% for category, data in category_progress.items() %}
+                        {% for item in data.lessons %}
+                            {% if item.progress.status == 'completed' %}
+                                <div class="completed-lesson-item">
+                                    <img src="{{ item.lesson.icon }}" alt="">
+                                    <div>
+                                        <strong>{{ item.lesson.title }}</strong>
+                                        <span>+{{ item.progress.stars_earned }} stars</span>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Engagement Trends -->
+            <div class="report-card">
+                <h3><i class="las la-chart-line"></i> Engagement Trends</h3>
+                <div class="chart-placeholder">
+                    <p>📊 Engagement data visualization</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.completed-lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.completed-lesson-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm);
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+}
+
+.completed-lesson-item img {
+    width: 32px;
+    height: 32px;
+}
+
+.completed-lesson-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--gray-800);
+}
+
+.completed-lesson-item span {
+    font-size: 0.8rem;
+    color: var(--success);
+}
+</style>
+{% endblock %}

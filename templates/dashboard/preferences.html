@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{{ child.name }}'s Preferences - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="page-header">
+            <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="back-link">
+                <i class="las la-arrow-left"></i> Back to {{ child.name }}'s Profile
+            </a>
+            <h1>Learning Preferences</h1>
+            <p>Customize the learning experience for {{ child.name }}</p>
+        </div>
+        
+        <form method="POST" class="styled-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="preferences-grid">
+                <div class="preference-card">
+                    <h4><i class="las la-volume-up"></i> Voice Speed</h4>
+                    <p class="form-help">How fast should instructions be spoken?</p>
+                    <div class="voice-speed-options">
+                        <label>
+                            <input type="radio" name="voice_speed" value="slow" 
+                                   {% if child.preferences.get('voice_speed') == 'slow' %}checked{% endif %}>
+                            <span>🐢 Slow</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="voice_speed" value="normal" 
+                                   {% if child.preferences.get('voice_speed', 'normal') == 'normal' %}checked{% endif %}>
+                            <span>🚶 Normal</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="voice_speed" value="fast" 
+                                   {% if child.preferences.get('voice_speed') == 'fast' %}checked{% endif %}>
+                            <span>🏃 Fast</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-card">
+                    <h4><i class="las la-image"></i> Visual Aids</h4>
+                    <p class="form-help">Show pictures and images during lessons?</p>
+                    <label class="toggle-switch">
+                        <input type="checkbox" name="visual_aids" 
+                               {% if child.preferences.get('visual_aids', True) %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="preference-card">
+                    <h4><i class="las la-music"></i> Sound Effects</h4>
+                    <p class="form-help">Play fun sounds for rewards and actions?</p>
+                    <label class="toggle-switch">
+                        <input type="checkbox" name="sound_effects" 
+                               {% if child.preferences.get('sound_effects', True) %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="preference-card">
+                    <h4><i class="las la-coffee"></i> Break Reminders</h4>
+                    <p class="form-help">Remind to take breaks during learning?</p>
+                    <label class="toggle-switch">
+                        <input type="checkbox" name="break_reminders" 
+                               {% if child.preferences.get('break_reminders', True) %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="preference-card">
+                    <h4><i class="las la-signal"></i> Difficulty Level</h4>
+                    <p class="form-help">Starting difficulty for lessons</p>
+                    <input type="range" name="difficulty_level" min="1" max="5" 
+                           value="{{ child.preferences.get('difficulty_level', 1) }}"
+                           class="difficulty-slider">
+                    <div class="difficulty-labels">
+                        <span>Beginner</span>
+                        <span>Advanced</span>
+                    </div>
+                </div>
+                
+                <div class="preference-card">
+                    <h4><i class="las la-clock"></i> Session Duration</h4>
+                    <p class="form-help">How long should learning sessions be?</p>
+                    <select name="session_duration" class="setting-select" style="width: 100%;">
+                        <option value="5" {% if child.preferences.get('session_duration') == 5 %}selected{% endif %}>5 minutes</option>
+                        <option value="10" {% if child.preferences.get('session_duration') == 10 %}selected{% endif %}>10 minutes</option>
+                        <option value="15" {% if child.preferences.get('session_duration', 15) == 15 %}selected{% endif %}>15 minutes</option>
+                        <option value="20" {% if child.preferences.get('session_duration') == 20 %}selected{% endif %}>20 minutes</option>
+                        <option value="30" {% if child.preferences.get('session_duration') == 30 %}selected{% endif %}>30 minutes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-actions" style="margin-top: var(--space-xl);">
+                <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="las la-save"></i> Save Preferences
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

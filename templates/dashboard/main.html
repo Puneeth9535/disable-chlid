@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-welcome">
+                <div class="welcome-text">
+                    <h1>Welcome back, {{ current_user.name.split()[0] }}! 👋</h1>
+                    <p>Let's continue the learning journey today.</p>
+                </div>
+                <div class="welcome-actions">
+                    <a href="{{ url_for('dashboard.add_child') }}" class="btn btn-primary">
+                        <i class="las la-plus"></i> Add Child Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Quick Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="las la-child"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.total_children }}</span>
+                    <span class="stat-label">Child Profiles</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="las la-book-open"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.total_lessons }}</span>
+                    <span class="stat-label">Available Lessons</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="las la-layer-group"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.categories|length }}</span>
+                    <span class="stat-label">Skill Categories</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <i class="las la-gamepad"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">4</span>
+                    <span class="stat-label">Fun Games</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Children Profiles Section -->
+        <section class="dashboard-section">
+            <div class="section-header-inline">
+                <h2><i class="las la-users"></i> Your Children</h2>
+                <a href="{{ url_for('dashboard.add_child') }}" class="btn btn-outline btn-sm">
+                    <i class="las la-plus"></i> Add New
+                </a>
+            </div>
+            
+            {% if children %}
+                <div class="children-grid">
+                    {% for child in children %}
+                        <div class="child-card">
+                            <div class="child-avatar">
+                                <img src="https://img.icons8.com/fluency/96/baby.png" alt="{{ child.name }}">
+                                <span class="level-badge">Lvl {{ child.level }}</span>
+                            </div>
+                            <div class="child-info">
+                                <h3>{{ child.name }}</h3>
+                                <p>{{ child.age }} years old</p>
+                                <div class="child-stats">
+                                    <div class="child-stat">
+                                        <img src="https://img.icons8.com/fluency/24/star.png" alt="Stars">
+                                        <span>{{ child.total_stars }}</span>
+                                    </div>
+                                    <div class="child-stat">
+                                        <img src="https://img.icons8.com/fluency/24/medal.png" alt="Badges">
+                                        <span>{{ child.badges|length }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="child-actions">
+                                <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="btn btn-outline btn-sm">
+                                    <i class="las la-user"></i> Profile
+                                </a>
+                                <a href="{{ url_for('assistant.chat', child_id=child.id) }}" class="btn btn-primary btn-sm">
+                                    <i class="las la-play"></i> Start
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <img src="https://img.icons8.com/fluency/128/baby.png" alt="Add Child">
+                    <h3>No Children Added Yet</h3>
+                    <p>Add your first child profile to start their learning journey!</p>
+                    <a href="{{ url_for('dashboard.add_child') }}" class="btn btn-primary">
+                        <i class="las la-plus"></i> Add Child Profile
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+        
+        <!-- Skill Categories -->
+        <section class="dashboard-section">
+            <div class="section-header-inline">
+                <h2><i class="las la-th-large"></i> Skill Categories</h2>
+                <a href="{{ url_for('lessons.list_lessons') }}" class="btn btn-outline btn-sm">
+                    View All
+                </a>
+            </div>
+            
+            <div class="categories-grid">
+                {% for cat, info in stats.categories %}
+                    <a href="{{ url_for('lessons.list_lessons') }}#{{ cat }}" class="category-card">
+                        <div class="category-icon" style="background: {{ info.color }}20;">
+                            <img src="{{ info.icon }}" alt="{{ info.name }}">
+                        </div>
+                        <div class="category-info">
+                            <h4>{{ info.name }}</h4>
+                            <p>Life skills for independence</p>
+                        </div>
+                        <i class="las la-arrow-right"></i>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <!-- Recent Activity -->
+        {% if recent_progress %}
+            <section class="dashboard-section">
+                <div class="section-header-inline">
+                    <h2><i class="las la-history"></i> Recent Activity</h2>
+                </div>
+                
+                <div class="activity-list">
+                    {% for item in recent_progress %}
+                        <div class="activity-item">
+                            <div class="activity-icon" style="background: {{ item.lesson.category|default('hygiene')|category_color }}20;">
+                                <img src="{{ item.lesson.icon }}" alt="">
+                            </div>
+                            <div class="activity-info">
+                                <strong>{{ item.child.name }}</strong>
+                                <span>{{ item.lesson.title }}</span>
+                            </div>
+                            <div class="activity-status status-{{ item.progress.status }}">
+                                {% if item.progress.status == 'completed' %}
+                                    <i class="las la-check-circle"></i> Completed
+                                {% elif item.progress.status == 'in_progress' %}
+                                    <i class="las la-spinner"></i> In Progress
+                                {% else %}
+                                    <i class="las la-clock"></i> Not Started
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+        
+        <!-- Quick Actions -->
+        <section class="dashboard-section">
+            <div class="section-header-inline">
+                <h2><i class="las la-bolt"></i> Quick Actions</h2>
+            </div>
+            
+            <div class="quick-actions-grid">
+                <a href="{{ url_for('lessons.list_lessons') }}" class="quick-action-card">
+                    <img src="https://img.icons8.com/fluency/64/book-reading.png" alt="Lessons">
+                    <span>Browse Lessons</span>
+                </a>
+                <a href="{{ url_for('lessons.games') }}" class="quick-action-card">
+                    <img src="https://img.icons8.com/fluency/64/controller.png" alt="Games">
+                    <span>Play Games</span>
+                </a>
+                {% if children %}
+                    <a href="{{ url_for('dashboard.progress_report', child_id=children[0].id) }}" class="quick-action-card">
+                        <img src="https://img.icons8.com/fluency/64/graph-report.png" alt="Progress">
+                        <span>View Progress</span>
+                    </a>
+                {% endif %}
+                <a href="{{ url_for('dashboard.settings') }}" class="quick-action-card">
+                    <img src="https://img.icons8.com/fluency/64/settings.png" alt="Settings">
+                    <span>Settings</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

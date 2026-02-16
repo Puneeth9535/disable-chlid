@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Educational Games - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="games-page">
+    <div class="games-header">
+        <div class="container">
+            <h1><i class="las la-gamepad"></i> Educational Games</h1>
+            <p>Learn through fun, interactive activities!</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        {% if children %}
+            <div class="child-selector">
+                <label><i class="las la-child"></i> Playing as:</label>
+                <select id="childSelect">
+                    {% for child in children %}
+                        <option value="{{ child.id }}">{{ child.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        
+        <div class="games-grid">
+            {% for game in games %}
+                <div class="game-card">
+                    <div class="game-icon">
+                        <img src="{{ game.icon }}" alt="{{ game.title }}">
+                    </div>
+                    <div class="game-content">
+                        <h3>{{ game.title }}</h3>
+                        <p>{{ game.description }}</p>
+                        <span class="game-category">{{ game.category|replace('_', ' ')|title }}</span>
+                    </div>
+                    <div class="game-actions">
+                        {% if children %}
+                            <a href="{{ url_for('lessons.play_game', game_id=game.id, child_id=children[0].id) }}" 
+                               class="btn btn-primary game-play-btn"
+                               data-game-id="{{ game.id }}">
+                                <i class="las la-play"></i> Play Now
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('dashboard.add_child') }}" class="btn btn-outline">
+                                <i class="las la-plus"></i> Add Child First
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('childSelect')?.addEventListener('change', function() {
+    const childId = this.value;
+    document.querySelectorAll('.game-play-btn').forEach(btn => {
+        const gameId = btn.dataset.gameId;
+        btn.href = `/lessons/game/${gameId}/${childId}`;
+    });
+});
+</script>
+{% endblock %}

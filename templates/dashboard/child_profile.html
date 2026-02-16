@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}{{ child.name }}'s Profile - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="page-header">
+            <a href="{{ url_for('dashboard.main') }}" class="back-link">
+                <i class="las la-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+        
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img src="https://img.icons8.com/fluency/128/baby.png" alt="{{ child.name }}">
+                <span class="level-badge-lg">Level {{ child.level }}</span>
+            </div>
+            <div class="profile-info">
+                <h1>{{ child.name }}</h1>
+                <p>{{ child.age }} years old</p>
+                <div class="profile-tags">
+                    {% for disability in child.disabilities %}
+                        <span class="tag">{{ disability|replace('_', ' ')|title }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="{{ url_for('assistant.chat', child_id=child.id) }}" class="btn btn-primary btn-lg">
+                    <i class="las la-play"></i> Start Learning
+                </a>
+                <a href="{{ url_for('dashboard.edit_child', child_id=child.id) }}" class="btn btn-outline">
+                    <i class="las la-edit"></i> Edit Profile
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="stats-row profile-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                    <img src="https://img.icons8.com/fluency/48/star.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.total_stars }}</span>
+                    <span class="stat-label">Total Stars</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="https://img.icons8.com/fluency/48/medal.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.badges_count }}</span>
+                    <span class="stat-label">Badges Earned</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <img src="https://img.icons8.com/fluency/48/checkmark.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.completed_lessons }}</span>
+                    <span class="stat-label">Lessons Complete</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <img src="https://img.icons8.com/fluency/48/time.png" alt="">
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ (stats.total_time / 60)|int }}</span>
+                    <span class="stat-label">Minutes Learned</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <!-- Badges Section -->
+            <section class="dashboard-section">
+                <div class="section-header-inline">
+                    <h2><i class="las la-trophy"></i> Badges Collection</h2>
+                </div>
+                
+                {% if child.badges %}
+                    <div class="badges-grid">
+                        {% for badge in child.badges %}
+                            <div class="badge-card earned">
+                                <div class="badge-icon">
+                                    <img src="https://img.icons8.com/fluency/64/medal.png" alt="">
+                                </div>
+                                <span>{{ badge|replace('_', ' ')|title }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state small">
+                        <img src="https://img.icons8.com/fluency/64/medal.png" alt="">
+                        <p>Complete lessons to earn badges!</p>
+                    </div>
+                {% endif %}
+            </section>
+            
+            <!-- Progress Section -->
+            <section class="dashboard-section">
+                <div class="section-header-inline">
+                    <h2><i class="las la-chart-line"></i> Learning Progress</h2>
+                    <a href="{{ url_for('dashboard.progress_report', child_id=child.id) }}" class="btn btn-outline btn-sm">
+                        <i class="las la-chart-bar"></i> Full Report
+                    </a>
+                </div>
+                
+                {% if progress_list %}
+                    <div class="progress-list">
+                        {% for item in progress_list %}
+                            <div class="progress-item">
+                                <div class="progress-icon">
+                                    <img src="{{ item.lesson.icon }}" alt="">
+                                </div>
+                                <div class="progress-info">
+                                    <h4>{{ item.lesson.title }}</h4>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" style="width: {{ item.progress.completion_percentage }}%;"></div>
+                                    </div>
+                                    <span class="progress-text">{{ item.progress.completion_percentage }}% complete</span>
+                                </div>
+                                <div class="progress-status">
+                                    {% if item.progress.status == 'completed' %}
+                                        <span class="status-badge completed">
+                                            <i class="las la-check"></i> Done
+                                        </span>
+                                    {% else %}
+                                        <a href="{{ url_for('lessons.start_lesson', lesson_id=item.lesson.id, child_id=child.id) }}" 
+                                           class="btn btn-primary btn-sm">
+                                            Continue
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state small">
+                        <img src="https://img.icons8.com/fluency/64/book-reading.png" alt="">
+                        <p>No lessons started yet. Let's begin!</p>
+                        <a href="{{ url_for('lessons.list_lessons') }}" class="btn btn-primary btn-sm">
+                            <i class="las la-play"></i> Start Learning
+                        </a>
+                    </div>
+                {% endif %}
+            </section>
+            
+            <!-- Quick Actions -->
+            <section class="dashboard-section">
+                <div class="section-header-inline">
+                    <h2><i class="las la-bolt"></i> Quick Actions</h2>
+                </div>
+                
+                <div class="quick-actions-grid">
+                    <a href="{{ url_for('assistant.chat', child_id=child.id) }}" class="quick-action-card">
+                        <img src="https://img.icons8.com/fluency/64/chat.png" alt="">
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="{{ url_for('lessons.list_lessons') }}" class="quick-action-card">
+                        <img src="https://img.icons8.com/fluency/64/book-reading.png" alt="">
+                        <span>Browse Lessons</span>
+                    </a>
+                    <a href="{{ url_for('lessons.games') }}" class="quick-action-card">
+                        <img src="https://img.icons8.com/fluency/64/controller.png" alt="">
+                        <span>Play Games</span>
+                    </a>
+                    <a href="{{ url_for('dashboard.child_preferences', child_id=child.id) }}" class="quick-action-card">
+                        <img src="https://img.icons8.com/fluency/64/settings.png" alt="">
+                        <span>Preferences</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

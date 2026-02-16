@@ -1,0 +1,15 @@
+Flask
+Flask-Login
+Flask-WTF
+Flask-PyMongo
+pymongo
+bcrypt
+python-dotenv
+Werkzeug
+WTForms
+email-validator
+pyttsx3
+SpeechRecognition
+nltk
+textblob
+numpy

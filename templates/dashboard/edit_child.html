@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ child.name }}'s Profile - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="page-header">
+            <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="back-link">
+                <i class="las la-arrow-left"></i> Back to {{ child.name }}'s Profile
+            </a>
+            <h1>Edit Profile</h1>
+            <p>Update {{ child.name }}'s information</p>
+        </div>
+        
+        <div class="form-card">
+            <form method="POST" class="styled-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="form-section">
+                    <h3><i class="las la-child"></i> Basic Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Child's Name *</label>
+                        <input type="text" id="name" name="name" 
+                               value="{{ child.name }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <select id="age" name="age" required>
+                            {% for i in range(2, 19) %}
+                                <option value="{{ i }}" {% if child.age == i %}selected{% endif %}>{{ i }} years old</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="las la-image"></i> Avatar</h3>
+                    <div class="avatar-selection">
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="child1" {% if child.avatar == 'child1' %}checked{% endif %}>
+                            <img src="https://img.icons8.com/fluency/96/baby.png" alt="Avatar 1">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="child2" {% if child.avatar == 'child2' %}checked{% endif %}>
+                            <img src="https://img.icons8.com/fluency/96/girl.png" alt="Avatar 2">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="child3" {% if child.avatar == 'child3' %}checked{% endif %}>
+                            <img src="https://img.icons8.com/fluency/96/boy.png" alt="Avatar 3">
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="las la-heart"></i> Support Needs</h3>
+                    <p class="form-help">Select any that apply</p>
+                    
+                    <div class="checkbox-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="autism" 
+                                   {% if 'autism' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/autism.png" alt="">
+                                <span>Autism Spectrum</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="adhd" 
+                                   {% if 'adhd' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/lightning-bolt.png" alt="">
+                                <span>ADHD</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="speech_impairment" 
+                                   {% if 'speech_impairment' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/speech-bubble.png" alt="">
+                                <span>Speech Impairment</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="cognitive_disability" 
+                                   {% if 'cognitive_disability' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/brain.png" alt="">
+                                <span>Cognitive Disability</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="physical_disability" 
+                                   {% if 'physical_disability' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/wheelchair.png" alt="">
+                                <span>Physical Disability</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="sensory_processing" 
+                                   {% if 'sensory_processing' in child.disabilities %}checked{% endif %}>
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/hearing.png" alt="">
+                                <span>Sensory Processing</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <a href="{{ url_for('dashboard.child_profile', child_id=child.id) }}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="las la-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-selection {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.avatar-option {
+    cursor: pointer;
+}
+
+.avatar-option input {
+    display: none;
+}
+
+.avatar-option img {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: var(--space-sm);
+    transition: all var(--transition-fast);
+}
+
+.avatar-option input:checked + img {
+    border-color: var(--primary);
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.avatar-option:hover img {
+    transform: scale(1.05);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Add Child Profile - LifeSkills Buddy{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="page-header">
+            <a href="{{ url_for('dashboard.main') }}" class="back-link">
+                <i class="las la-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1>Add Child Profile</h1>
+            <p>Create a personalized learning profile for your child</p>
+        </div>
+        
+        <div class="form-card">
+            <form method="POST" class="styled-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="form-section">
+                    <h3><i class="las la-child"></i> Basic Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Child's Name *</label>
+                        <input type="text" id="name" name="name" 
+                               placeholder="Enter your child's name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <select id="age" name="age" required>
+                            <option value="">Select age</option>
+                            {% for i in range(2, 19) %}
+                                <option value="{{ i }}">{{ i }} years old</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="las la-heart"></i> Support Needs (Optional)</h3>
+                    <p class="form-help">Select any that apply to help us personalize the experience</p>
+                    
+                    <div class="checkbox-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="autism">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/autism.png" alt="">
+                                <span>Autism Spectrum</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="adhd">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/lightning-bolt.png" alt="">
+                                <span>ADHD</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="speech_impairment">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/speech-bubble.png" alt="">
+                                <span>Speech Impairment</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="cognitive_disability">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/brain.png" alt="">
+                                <span>Cognitive Disability</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="physical_disability">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/wheelchair.png" alt="">
+                                <span>Physical Disability</span>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="disabilities" value="sensory_processing">
+                            <div class="checkbox-content">
+                                <img src="https://img.icons8.com/fluency/48/hearing.png" alt="">
+                                <span>Sensory Processing</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <a href="{{ url_for('dashboard.main') }}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="las la-check"></i> Create Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
